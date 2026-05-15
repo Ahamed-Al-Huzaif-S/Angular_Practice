@@ -1,0 +1,64 @@
+<div class="container mt-3">
+  <form #userForm="ngForm" (ngSubmit)="saveUser(userForm)">
+    <div class="mb-3">
+    <label for="userId" class="form-label">User Id</label>
+    <input type="number" name="userId" [(ngModel)]="user.userId" required userId class="form-control" id="userId" #userId="ngModel">
+    <div class="text-danger" *ngIf="userId.invalid && userId.touched">
+          UserId is required
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="username" class="form-label">UserName</label>
+    <input type="text" name="username" [(ngModel)]="user.username" required username class="form-control" id="username" #username="ngModel">
+    <div class="text-danger" *ngIf="username.invalid && username.touched">
+          Username is required
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="email_1" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email_1" required email name="email" [(ngModel)]="user.email" #email="ngModel">
+    <div class="text-danger mt-1" *ngIf="email.invalid && email.touched">
+        <div *ngIf="email.errors?.['required']">
+            Email is required
+        </div>
+        <div *ngIf="email.errors?.['email']">
+            Please enter a valid email
+        </div>
+    </div>
+  </div>
+ 
+  <button type="submit" class="btn btn-primary">
+    <span *ngIf="!editMode">Add User</span>
+    <span *ngIf="editMode">Edit User</span>
+  </button>
+  <button class="btn btn-info" *ngIf="editMode" (click)="cancel(userForm)">
+    Cancel
+  </button>
+    
+</form>
+</div>
+<div class="container mt-3 ">
+  <div class="h1" style="text-align: center;">User Details</div>
+  <table class="table">
+  <thead>
+    <tr>
+     
+      <th scope="col">UserId</th>
+      <th scope="col">UserName</th>
+      <th scope="col">Email</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      
+      <td>{{user.userId}}</td>
+      <td>{{user.username}}</td>
+      <td>{{user.email}}</td>
+      <td><button type="button" class="btn btn-warning" (click)="editUser(user)">Edit</button></td>
+      <td><button type="button" class="btn btn-danger" (click)="deleteUser(user.id!)">Delete</button></td>
+    </tr>
+    
+  </tbody>
+</table>
+</div>

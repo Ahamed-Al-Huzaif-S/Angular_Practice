@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "userId": 2,
+      "username": "Ahamed ",
+      "email": "huzaif@gmail.com",
+      "id": "i9_vMMeihZA"
+    },
+    {
+      "userId": 3,
+      "username": "Vidur",
+      "email": "vidur@gmail.com",
+      "id": "j3R0Vw5Qe_A"
+    },
+    {
+      "userId": 0,
+      "username": "Ahamed ",
+      "email": "huzaif@gmail.com",
+      "id": "bpTkCM42mXs"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
